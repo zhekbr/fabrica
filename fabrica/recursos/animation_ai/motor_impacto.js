@@ -667,6 +667,298 @@
     flash(Math.max(0, c.t - 0.05));
   };
 
+  // tabuleiro: o mapa-múndi numa mesa de jogo, em perspectiva, com as peças caindo NO PAÍS CERTO, rotas pontilhadas
+  // que se desenham e a plaquinha de nome de cada lugar. Do vídeo de referência que o usuário trouxe em 2026-11-20.
+  //
+  // O mapa vem de window.MUNDO (fabrica/recursos/animation_ai/mundo.json, Natural Earth 110m, domínio público):
+  // `terra` são caminhos SVG num viewBox 2000x1000 equiretangular e `lugares` é o ponto de cada país, império, cidade
+  // ou oceano no MESMO viewBox. Tudo (país, peça, rótulo, rota) passa pela mesma projeção `proj`, então a peça cai
+  // onde o lugar fica de verdade. Esta é a diferença para R.mapa, que só sabe pôr os nomes numa legenda ao lado.
+  const TAB = { cx: 960, topo: 150, base: 944, wTopo: 1090, wBase: 1810, q: 0.55 };
+  function proj(x, y) {
+    const u = x / 2000, v0 = Math.max(-0.25, Math.min(1.25, y / 1000));   // fora de 0..1 é a moldura
+    const v = v0 * (1 + TAB.q * v0) / (1 + TAB.q);        // as linhas se juntam ao longe
+    const w = TAB.wTopo + (TAB.wBase - TAB.wTopo) * v;
+    return [TAB.cx + (u - 0.5) * w, TAB.topo + (TAB.base - TAB.topo) * v];
+  }
+  const profundidade = y => 0.95 + 0.75 * Math.max(0, Math.min(1, y / 1000));  // peça perto é maior
+  function caminhoProj(d) {
+    return d.replace(/M([^MZ]+)Z/g, function (_, corpo) {
+      const n = corpo.trim().split(/\s+/).map(Number);
+      let fora = "";
+      for (let i = 0; i + 1 < n.length; i += 2) {
+        const p = proj(n[i], n[i + 1]);
+        fora += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
+      }
+      return fora + "Z";
+    });
+  }
+  function svgTab(classe) {
+    const v = document.createElementNS(SVGNS, "svg");
+    v.setAttribute("class", classe);
+    v.setAttribute("viewBox", "0 0 1920 1080");
+    return v;
+  }
+  function noSvg(pai, tag, atributos) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k of Object.keys(atributos || {})) e.setAttribute(k, atributos[k]);
+    pai.appendChild(e);
+    return e;
+  }
+  const semAcento = v => String(v == null ? "" : v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  function ondeFica(nome) {
+    const L = (window.MUNDO || {}).lugares || {};
+    const chave = String(nome == null ? "" : nome).toLowerCase().trim();
+    if (L[chave]) return L[chave];
+    const curto = semAcento(chave).replace(/^(the|o|a|os|as)\s+/, "");
+    for (const k of Object.keys(L)) if (semAcento(k) === curto) return L[k];
+    return null;
+  }
+  // as peças, desenhadas em SVG (nada de imagem): o peão do jogo, o peão coroado e o navio de vela
+  function peca(pai, tipo, X, Y, escala, cor) {
+    const fora = noSvg(pai, "g", { transform: "translate(" + X.toFixed(1) + " " + Y.toFixed(1) + ") scale(" + escala.toFixed(3) + ")",
+                                   "data-layout-allow-overlap": "", "data-layout-allow-occlusion": "" });
+    const g = noSvg(fora, "g", {});   // o GSAP só mexe neste: o de fora guarda o lugar no mapa
+    noSvg(g, "ellipse", { cx: 0, cy: 4, rx: 34, ry: 11, fill: "rgba(0,0,0,.38)" });   // a sombra na mesa
+    if (tipo === "navio") {
+      noSvg(g, "path", { d: "M-40 0 L40 0 L30 -22 L-30 -22 Z", fill: "#6B3F23" });
+      noSvg(g, "rect", { x: -3, y: -104, width: 6, height: 84, fill: "#6B3F23" });
+      noSvg(g, "path", { d: "M-2 -100 L-36 -30 L-2 -30 Z", fill: "#F3EADA" });
+      noSvg(g, "path", { d: "M2 -100 L36 -30 L2 -30 Z", fill: "#EADFCB" });
+      noSvg(g, "rect", { x: 3, y: -112, width: 26, height: 15, fill: cor });
+      return g;
+    }
+    noSvg(g, "path", { d: "M-26 0 C-26 -16 -14 -22 -11 -34 L11 -34 C14 -22 26 -16 26 0 Z", fill: cor });
+    noSvg(g, "path", { d: "M-14 -34 C-14 -44 -9 -48 0 -48 C9 -48 14 -44 14 -34 Z", fill: cor });
+    noSvg(g, "circle", { cx: 0, cy: -58, r: 15, fill: cor });
+    noSvg(g, "path", { d: "M-26 0 C-26 -16 -14 -22 -11 -34 L-4 -34 C-7 -22 -17 -16 -17 0 Z", fill: "rgba(255,255,255,.18)" });
+    if (tipo === "coroa") {
+      noSvg(g, "path", { d: "M-22 -74 L-22 -96 L-11 -84 L0 -100 L11 -84 L22 -96 L22 -74 Z", fill: "var(--acc, #D9A441)" });
+      noSvg(g, "rect", { x: -22, y: -74, width: 44, height: 8, fill: "var(--acc, #D9A441)" });
+    }
+    return g;
+  }
+  R.tabuleiro = function () {
+    const MUNDO = window.MUNDO || {};
+    const itens = (s.itens || []).filter(it => it && ondeFica(it.lugar)).slice(0, 6);
+    if (!MUNDO.terra || !itens.length) { (R[QUAL[TIPO]] || R.frase)(); return; }
+    palco.insertBefore(el('<div class="mesa" ' + PERMITE + '></div>'), palco.firstChild);
+    const v = svgTab("tab");
+    palco.appendChild(v);
+    const tabuleiro = noSvg(v, "g", { "data-layout-allow-overlap": "", "data-layout-allow-occlusion": "" });
+    // a moldura do jogo: uma faixa em volta do mapa, com os quadrados coloridos do tabuleiro
+    const canto = (u, w) => proj(u * 2000, w * 1000);
+    const fora = [canto(-0.055, -0.1), canto(1.055, -0.1), canto(1.055, 1.07), canto(-0.055, 1.07)];
+    const dentro = [canto(0, 0), canto(1, 0), canto(1, 1), canto(0, 1)];
+    const d = p => "M" + p.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L") + "Z";
+    noSvg(tabuleiro, "path", { d: d(fora) + d(dentro), "fill-rule": "evenodd", fill: "var(--tab-moldura, #15283F)" });
+    const CASAS = ["#C8502F", "#E7D5AC", "#2E8B82", "#D9A441"];
+    for (let i = 0; i < 20; i++) {           // os quadrados de cima e de baixo, como num tabuleiro
+      const u0 = -0.055 + i * 0.111, u1 = u0 + 0.105;
+      if (u0 > 1.055) break;
+      [[-0.1, -0.014], [1.014, 1.07]].forEach(function (w) {
+        noSvg(tabuleiro, "path", { d: d([canto(u0, w[0]), canto(Math.min(u1, 1.055), w[0]), canto(Math.min(u1, 1.055), w[1]), canto(u0, w[1])]),
+                                   fill: CASAS[i % CASAS.length], opacity: 0.85 });
+      });
+    }
+    noSvg(tabuleiro, "path", { d: d(dentro), fill: "var(--tab-mar, #17565E)" });
+    // os paralelos, apagados, e a terra
+    for (let k = 1; k < 6; k++) {
+      const pts = [];
+      for (let i = 0; i <= 40; i++) pts.push(proj(i * 50, k * 1000 / 6));
+      noSvg(tabuleiro, "path", { d: "M" + pts.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L"),
+                                 fill: "none", stroke: "rgba(233,213,172,.13)", "stroke-width": 2 });
+    }
+    noSvg(tabuleiro, "path", { d: MUNDO.terra.map(caminhoProj).join(""), fill: "var(--tab-terra, #E7D5AC)",
+                               stroke: "rgba(0,0,0,.10)", "stroke-width": 1.2 });
+    // a câmera do tabuleiro: nunca parado (o quadro morto reprova cena parada)
+    tl.fromTo(v, { scale: 1.02, yPercent: 1.2 }, { scale: 1.09, yPercent: -1.2, duration: DUR, ease: "none" }, 0);
+    const marcas = svgTab("tab rotas");
+    palco.appendChild(marcas);
+    tl.fromTo(marcas, { scale: 1.02, yPercent: 1.2 }, { scale: 1.09, yPercent: -1.2, duration: DUR, ease: "none" }, 0);
+    const rotulos = el('<div class="camada tab-rotulos" ' + PERMITE + '></div>');
+    tl.fromTo(rotulos, { scale: 1.02, yPercent: 1.2 }, { scale: 1.09, yPercent: -1.2, duration: DUR, ease: "none" }, 0);
+    const CORES = { acc: "var(--acc, #D9A441)", acc2: "var(--acc2, #2E8B82)", verm: "#C8502F", txt: "#EFE6D2" };
+    const ocupado = [];   // duas plaquinhas perto uma da outra se afastam, para nenhuma cobrir a outra
+    function lugarDaPlaca(X, Y) {
+      let y = Y;
+      for (let volta = 0; volta < 10; volta++) {
+        if (!ocupado.some(o => Math.abs(o[0] - X) < 236 && Math.abs(o[1] - y) < 46)) break;
+        y += 48;
+      }
+      ocupado.push([X, y]);
+      return y;
+    }
+    itens.forEach(function (it, i) {
+      const lugar = ondeFica(it.lugar), t = T(it.t, 0.6 + i * 0.9);
+      const p = proj(lugar[0], lugar[1]), escala = profundidade(lugar[1]);
+      const cor = CORES[it.cor] || CORES.txt;
+      // a rota: pontinhos que chegam um atrás do outro, do lugar de origem até aqui
+      const origem = it.de ? ondeFica(it.de) : null;
+      if (origem) {
+        const a = proj(origem[0], origem[1]);
+        const meio = [(a[0] + p[0]) / 2, Math.min(a[1], p[1]) - Math.abs(p[0] - a[0]) * 0.18 - 40];
+        const N = 22;
+        for (let k = 1; k < N; k++) {
+          const q = k / N, r = 1 - q;
+          const X = r * r * a[0] + 2 * r * q * meio[0] + q * q * p[0];
+          const Y = r * r * a[1] + 2 * r * q * meio[1] + q * q * p[1];
+          const ponto = noSvg(marcas, "circle", { cx: X.toFixed(1), cy: Y.toFixed(1), r: 5,
+                                                  fill: "var(--acc2, #2E8B82)",
+                                                  "data-layout-allow-overlap": "", "data-layout-allow-occlusion": "" });
+          const tp = Math.max(0, Math.min(t - 0.9 + k * 0.045, FIM));
+          tl.fromTo(ponto, { autoAlpha: 0, scale: 0.2, transformOrigin: "50% 50%" },
+                    { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, tp);
+        }
+      }
+      const g = peca(marcas, it.peca || "peao", p[0], p[1], escala, cor);
+      tl.fromTo(g, { autoAlpha: 0, y: -180, scale: 0.7, transformOrigin: "50% 100%" },
+                { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, Math.min(t, FIM));
+      if (it.texto) {   // a plaquinha branca com o nome, presa na peça
+        const topo = lugarDaPlaca(p[0], p[1] + 12);
+        const placa = el('<div class="placa-tab" ' + PERMITE + ' style="left:' + (p[0] - 120).toFixed(0) + 'px;top:' + topo.toFixed(0) + 'px;width:240px"></div>', rotulos);
+        texto(placa, "placa-tab-txt", "font-size:26px", 214, 38, 15).textContent = limpo(it.texto);
+        entra(placa, Math.min(t + 0.2, FIM), "curto", 0.35);
+      }
+    });
+    // a plaquinha do trecho, no alto à esquerda, como o "THE BALTIC -> AMSTERDAM" da referência
+    if (s.titulo) {
+      const faixa = el('<div class="faixa-tab" ' + PERMITE + ' style="left:70px;top:46px;width:760px"></div>');
+      texto(faixa, "faixa-tab-txt", "font-size:34px", 690, 52, 20).textContent = limpo(s.titulo);
+      entra(faixa, 0.1, "esquerda", 0.5);
+    }
+  };
+
+  // indicadores: o painel de medidores de ponteiro (o "Scoreboard" do vídeo de referência), 2 a 6 indicadores lado a
+  // lado, cada um entrando na palavra dele. Com `valor2`, dois lados no mesmo painel (dois países comparados).
+  // Pedido do usuário em 2026-11-20: o `medidor` de hoje é UM valor; o painel é a tela que volta o vídeo inteiro.
+  function arco(pai, cx, cy, r, de, ate, cor, larg) {
+    const p = (g) => [cx + r * Math.cos((180 + g) * Math.PI / 180), cy + r * Math.sin((180 + g) * Math.PI / 180)];
+    const a = p(de), b = p(ate);
+    return noSvg(pai, "path", { d: "M" + a[0].toFixed(1) + " " + a[1].toFixed(1) + "A" + r + " " + r + " 0 " +
+                                  (ate - de > 180 ? 1 : 0) + " 1 " + b[0].toFixed(1) + " " + b[1].toFixed(1),
+                                fill: "none", stroke: cor, "stroke-width": larg || 9, "stroke-linecap": "round" });
+  }
+  R.indicadores = function () {
+    const itens = (s.itens || []).filter(it => it && (it.texto || it.rotulo)).slice(0, 6);
+    if (!itens.length) { (R[QUAL[TIPO]] || R.frase)(); return; }
+    fundo(s.fundo, { desfoque: 12, forte: true });
+    const n = itens.length, larg = Math.min(300, Math.floor(1660 / n));
+    const total = n * larg, x0 = (1920 - total) / 2;
+    const alto = el(`<div class="painel-ind" ${PERMITE} style="left:${x0 - 40}px;top:250px;width:${total + 80}px"></div>`);
+    if (s.titulo) {
+      const tit = texto(alto, "serif", "font-size:46px", total - 40, 62, 26);
+      tit.textContent = limpo(s.titulo);
+    }
+    if (s.rotulo) {
+      const selo = el(`<div class="selo-ind" ${PERMITE}></div>`, alto);
+      selo.textContent = limpo(s.rotulo);
+    }
+    entra(alto, 0.12, "sobe", 0.5);
+    const v = svgTab("ponteiros");
+    palco.appendChild(v);
+    const MAX = Math.max(1, Number(s.maximo) || 10);
+    itens.forEach((it, i) => {
+      const t = Math.min(T(it.t, 0.6 + i * 0.6), FIM);
+      const cx = x0 + i * larg + larg / 2, cy = 452;
+      const cel = el(`<div class="cel-ind${it.destaque ? " forte" : ""}" ${PERMITE} style="left:${(cx - larg / 2 + 8).toFixed(0)}px;top:350px;width:${larg - 16}px"></div>`);
+      entra(cel, t, "curto", 0.4);
+      const g = noSvg(v, "g", { "data-layout-allow-overlap": "", "data-layout-allow-occlusion": "" });
+      arco(g, cx, cy, 64, 0, 180, "rgba(240,230,210,.22)", 10);
+      const fatia = Math.max(0, Math.min(1, (Number(it.valor) || 0) / MAX));
+      const marca = arco(g, cx, cy, 64, 0, Math.max(1, 180 * fatia), it.destaque ? "var(--acc, #D9A441)" : "var(--acc2, #2E8B82)", 10);
+      const L = Math.ceil(marca.getTotalLength()) + 2;
+      marca.style.strokeDasharray = L + " " + L;
+      tl.fromTo(marca, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, t + 0.12);
+      for (let k = 0; k <= 8; k++) {   // os tracinhos da escala
+        const ang = (180 + k * 180 / 8) * Math.PI / 180;
+        noSvg(g, "line", { x1: (cx + 52 * Math.cos(ang)).toFixed(1), y1: (cy + 52 * Math.sin(ang)).toFixed(1),
+                           x2: (cx + 44 * Math.cos(ang)).toFixed(1), y2: (cy + 44 * Math.sin(ang)).toFixed(1),
+                           stroke: "rgba(240,230,210,.30)", "stroke-width": 3 });
+      }
+      const eixo = noSvg(g, "g", { transform: "translate(" + cx.toFixed(1) + " " + cy.toFixed(1) + ")" });
+      const agulha = noSvg(eixo, "g", {});
+      noSvg(agulha, "path", { d: "M0 0 L-60 -5 L-60 5 Z", fill: "var(--txt, #F0E6D2)" });
+      noSvg(agulha, "circle", { cx: 0, cy: 0, r: 8, fill: "var(--txt, #F0E6D2)" });
+      tl.fromTo(agulha, { rotation: 0, transformOrigin: "0px 0px" },
+                { rotation: 180 * fatia, duration: 0.7, ease: "power2.out" }, t + 0.12);
+      const rot = texto(cel, "leve", "font-size:28px;margin-top:150px;text-align:center", larg - 40, 40, 16);
+      rot.textContent = limpo(it.texto || it.rotulo);
+      const vals = el(`<div class="vals-ind" ${PERMITE}></div>`, cel);
+      const um = texto(vals, "val-ind", "font-size:30px", Math.floor((larg - 60) / (it.valor2 == null ? 1 : 2)), 40, 16);
+      conta(el(`<span ${PERMITE}>0</span>`, um), Number(it.valor) || 0, t + 0.15, 0.7, 0);
+      if (it.valor2 != null) {
+        const dois = texto(vals, "val-ind dois", "font-size:30px", Math.floor((larg - 60) / 2), 40, 16);
+        conta(el(`<span ${PERMITE}>0</span>`, dois), Number(it.valor2) || 0, t + 0.25, 0.7, 0);
+      }
+    });
+    if (s.nota) {
+      const no = el(`<div class="nota-ind" ${PERMITE}></div>`);
+      no.textContent = limpo(s.nota);
+      entra(no, Math.min(DUR - 1.2, FIM), "curto", 0.4);
+    }
+  };
+
+  // pilha_valor: uma ou duas pilhas de objetos que crescem com o valor (sacas, moedas, barris), com o número
+  // contando em cima. Do pedido do usuário em 2026-11-20 (PilhaValor).
+  R.pilha_valor = function () {
+    const lados = [s.esq, s.dir].filter(l => l && (l.valor != null || l.rotulo));
+    if (!lados.length) { (R[QUAL[TIPO]] || R.frase)(); return; }
+    fundo(s.fundo, { desfoque: 12, forte: true });
+    if (s.titulo) {
+      const faixa = el(`<div class="bloco" ${PERMITE} style="left:160px;top:90px;width:1600px;text-align:center"></div>`);
+      const tit = texto(faixa, "serif", "font-size:62px", 1600, 86, 30);
+      tit.textContent = limpo(s.titulo);
+      entra(faixa, 0.12, "curto", 0.45);
+    }
+    const v = svgTab("pilhas");
+    palco.appendChild(v);
+    const soNumero = v_ => {
+      const m = /(\d[\d.]*(?:,\d+)?)/.exec(String(v_ == null ? "" : v_));
+      return m ? Math.abs(parseFloat(m[1].replace(/\./g, "").replace(",", "."))) : 0;
+    };
+    const maior = Math.max(1, ...lados.map(l => soNumero(l.valor)));
+    lados.forEach((lado, k) => {
+      const cx = lados.length === 1 ? 960 : (k ? 1300 : 620);
+      const t = Math.min(T(lado.t, 0.5 + k * 0.9), FIM);
+      const quantos = Math.max(1, Math.round(14 * (soNumero(lado.valor) / maior)));
+      const base = 760, alturaPeca = 34;
+      for (let i = 0; i < quantos; i++) {
+        const y = base - i * alturaPeca;
+        const g = noSvg(v, "g", { transform: "translate(" + cx + " " + y + ")",
+                                  "data-layout-allow-overlap": "", "data-layout-allow-occlusion": "" });
+        const peca_ = noSvg(g, "g", {});
+        noSvg(peca_, "ellipse", { cx: 0, cy: 14, rx: 86, ry: 13, fill: "rgba(0,0,0,.30)" });
+        noSvg(peca_, "rect", { x: -82, y: -14, width: 164, height: 30, rx: 10,
+                               fill: k ? "var(--acc, #D9A441)" : "var(--acc2, #2E8B82)" });
+        noSvg(peca_, "rect", { x: -82, y: -14, width: 164, height: 10, rx: 5, fill: "rgba(255,255,255,.16)" });
+        tl.fromTo(peca_, { autoAlpha: 0, y: -150, transformOrigin: "50% 100%" },
+                  { autoAlpha: 1, y: 0, duration: 0.42, ease: "back.out(1.4)" },
+                  Math.min(t + i * 0.09, FIM));
+      }
+      const bloco = el(`<div class="bloco" ${PERMITE} style="left:${cx - 320}px;top:${base - quantos * alturaPeca - 190}px;width:640px;text-align:center"></div>`);
+      const num = texto(bloco, "gigante uma-linha sombra-txt " + (k ? "cor-acc" : "cor-acc2"), "font-size:120px", 640, 140, 50);
+      const m = /^(\D*?)(\d[\d.]*(?:,\d+)?)(.*)$/.exec(limpo(lado.valor));
+      if (m) {
+        if (m[1]) el(`<span ${PERMITE}>${esc(m[1])}</span>`, num);
+        conta(el(`<span ${PERMITE}>0</span>`, num), parseFloat(m[2].replace(/\./g, "").replace(",", ".")),
+              t + 0.1, Math.max(0.6, quantos * 0.09), (m[2].split(",")[1] || "").length);
+        if (m[3]) el(`<span ${PERMITE} style="font-size:.5em">${esc(m[3])}</span>`, num);
+      } else el(`<span ${PERMITE}>${esc(limpo(lado.valor))}</span>`, num);
+      entra(num, t, "soco", 0.45);
+      if (lado.rotulo) {
+        const r = texto(bloco, "leve", "font-size:44px;margin-top:10px", 640, 110, 24);
+        r.textContent = limpo(lado.rotulo);
+      }
+    });
+    if (s.legenda) {
+      const le = el(`<div class="bloco" ${PERMITE} style="left:160px;top:820px;width:1600px;text-align:center"></div>`);
+      const e = texto(le, "leve", "font-size:40px", 1600, 90, 22);
+      e.textContent = limpo(s.legenda);
+      entra(le, Math.min(DUR - 1.0, FIM), "curto", 0.4);
+    }
+  };
+
   const QUAL = {
     numero: "heroi", porcentagem: "heroi", medidor: "heroi", proporcao: "heroi",
     frase: "frase", pergunta: "frase", fato: "frase", palavra_chave: "frase", citacao: "frase", definicao: "frase",
@@ -676,6 +968,7 @@
     comparar: "comparar", antes_depois: "comparar", deslizar: "comparar",
     causa_efeito: "ligacao", linha_do_tempo: "ligacao",
     abertura: "titulo", capitulo: "titulo", revelacao: "titulo", encerramento: "titulo",
+    tabuleiro: "tabuleiro", indicadores: "indicadores", pilha_valor: "pilha_valor",
   };
   camera();
   // s._layout: outro desenho do mesmo tipo (grade, faixas, telacheia; versus no comparar), escolhido pelo Python

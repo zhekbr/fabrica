@@ -111,7 +111,7 @@ def test_estrutura_so_manda_ao_modelo_o_que_tem_o_que_desenhar():
 
 def test_complemento_nao_usa_os_tipos_de_texto_puro():
     assert "frase" not in a.DE_COMPLEMENTO and "abertura" not in a.DE_COMPLEMENTO
-    assert len(a.DE_COMPLEMENTO) == 23  # os 19 de antes e 4 novos (medidor, grafico_linha, deslizar, pilha_cartoes)
+    assert len(a.DE_COMPLEMENTO) == 24  # os 19 de antes, 4 de 2026-10-13 e o tabuleiro (2026-11-20)
 
 
 def test_frases_do_video_param_no_ponto_e_pulam_o_motion():

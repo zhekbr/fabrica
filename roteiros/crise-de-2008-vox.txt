@@ -1,0 +1,119 @@
+Quinta-feira, 18 de setembro de 2008. Onze horas da manhã em Nova York.
+
+Se você perguntar a qualquer pessoa qual foi o pior dia da crise de 2008, quase todo mundo vai responder a mesma coisa: segunda-feira, 15 de setembro, o dia em que o Lehman Brothers quebrou e banqueiros de terno saíram carregando caixas de papelão pela Sexta Avenida. Essa foto entrou nos livros de história.
+
+Mas o que quase ninguém lembra — e o que raramente te contam — é o que aconteceu exatamente 72 horas depois.
+
+Naquela quinta-feira, às 11 da manhã, em apenas duas horas, investidores em pânico sacaram 550 bilhões de dólares dos fundos mais seguros do mercado financeiro americano. Não eram ações arriscadas. Era o caixa de curto prazo onde empresas comuns guardam dinheiro para pagar salários, comprar diesel e abastecer supermercados. Em 120 minutos, a torneira eletrônica que fazia o dinheiro circular pelo planeta simplesmente travou.
+
+Naquela mesma noite, em Washington, o presidente do banco central americano, Ben Bernanke, fechou a porta de uma sala cheia de senadores e deputados, olhou nos olhos dos políticos mais poderosos do país e disse uma frase que congelou o ar: "Se não fizermos isso agora, talvez não exista uma economia na segunda-feira."
+
+Não era drama político. Gigantes como a General Electric e o McDonald's ficaram a menos de 48 horas de não conseguir pagar o salário dos próprios funcionários. Executivos ligavam para o governo perguntando se os caixas eletrônicos do país amanheceriam sem notas na segunda-feira. E longe das câmeras, Henry Paulson — ex-chefão do Goldman Sachs e então Secretário do Tesouro dos Estados Unidos — literalmente se ajoelhou sobre um joelho diante da presidente da Câmara, Nancy Pelosi, implorando para que ela não deixasse o plano de resgate morrer.
+
+Você acha que sabe o que aconteceu em 2008: bancos emprestaram dinheiro demais para pessoas comprarem casas, a bolha estourou e o mundo entrou em recessão. Mas essa versão resumida esconde os pedaços mais absurdos dessa história. Ela esconde como uma única casa de 200 mil dólares na Califórnia gerou milhões em prejuízo do outro lado do oceano. Esconde uma pequena sala em Londres, com menos de 400 pessoas, que quase desligou o sistema bancário mundial. Esconde uma operação secreta de 16 trilhões de dólares. E esconde por que quase ninguém que comandou essa máquina foi para a cadeia.
+
+Para entender como o mundo ficou a um fim de semana do apagão financeiro, a gente precisa voltar nove anos antes daquela quinta-feira — quando três peças silenciosas montaram a maior armadilha econômica da história moderna.
+
+Durante mais de sessenta anos, o sistema bancário americano viveu sob uma regra nascida da Grande Depressão de 1929: a Lei Glass-Steagall. A lógica era simples: o banco onde você guarda a poupança da família não pode ser o mesmo banco que faz apostas bilionárias na bolsa. De um lado ficava o banco comercial, entediante e seguro. Do outro, o banco de investimento, agressivo e arriscado. Um muro separava os dois.
+
+Em novembro de 1999, o presidente Bill Clinton assinou a lei que derrubou esse muro. De repente, gigantes financeiros puderam juntar o dinheiro de correntistas comuns com as mesas de apostas de Wall Street sob o mesmo teto.
+
+Dois anos depois, veio a segunda peça. Em 2001, a bolha da internet estourou e os ataques de 11 de setembro paralisaram a economia. Para estimular o país, o presidente do Federal Reserve, Alan Greenspan, derrubou os juros de 6,5% para apenas 1% em 2003 — o menor nível em quase meio século. Deixar dinheiro parado em títulos seguros do governo quase não rendia nada. Ao mesmo tempo, países como China, Japão e exportadores de petróleo acumulavam trilhões em reservas procurando algum investimento seguro que pagasse 5% ou 6% ao ano. O planeta estava inundado de dinheiro barato caçando retorno fácil.
+
+E então entrou a terceira peça: a linha de montagem das hipotecas.
+
+Antes dos anos 2000, se você quisesse comprar uma casa, ia ao banco da esquina. O gerente conferia seu salário, seu histórico e só emprestava se confiasse que você pagaria pelos próximos 30 anos — porque, se você desse calote, o prejuízo ficava com ele.
+
+Wall Street destruiu essa regra com a securitização. Agora, o banco da esquina emprestava o dinheiro e, semanas depois, vendia sua dívida para um gigante em Nova York — como o Lehman Brothers, o Bear Stearns, o Goldman Sachs ou o Morgan Stanley. O banco da esquina embolsava a comissão na hora e passava o risco adiante. Em Nova York, os bancos juntavam milhares dessas hipotecas em um grande pacote e o fatiavam em camadas de risco. Esse produto ganhou um nome bonito: CDO, sigla para Obrigação de Dívida Colateralizada.
+
+Imagine uma pirâmide de taças de champanhe. A camada do topo recebia primeiro o dinheiro de quem pagava em dia, pagava juros menores e era vendida como à prova de balas. A do meio assumia mais risco. A base — chamada nos corredores de "lixo tóxico" — levava os primeiros prejuízos.
+
+Mas aqui está o primeiro truque que quase todo mundo esquece. O que os bancos faziam quando ninguém queria comprar a base podre da pirâmide? Eles juntavam centenas de bases podres de CDOs diferentes, batiam tudo no mesmo liquidificador financeiro, criavam um novo pacote — o CDO ao quadrado — e, por mágica estatística, o topo desse pacote feito inteiramente de dívida ruim recebia de novo a nota máxima de segurança: AAA.
+
+Como uma pilha de dívidas duvidosas ganhava o mesmo selo de segurança de um título do Tesouro americano?
+
+Por causa de um conflito de interesses escancarado. Quem dava as notas eram três agências privadas: Standard & Poor's, Moody's e Fitch. E quem pagava essas agências não eram os investidores — eram os próprios bancos que criavam os produtos. Se a Moody's recusasse o selo AAA, o banco atravessava a rua e pagava a concorrente. Anos depois, investigações do Senado americano revelaram e-mails internos chocantes de analistas. Um funcionário da Standard & Poor's escreveu em 2006: "Esperamos que todos já estejamos ricos e aposentados quando esse castelo de cartas desabar." Outro resumiu o rigor da época em uma frase: "Isso poderia ser estruturado por vacas e nós ainda daríamos nota boa."
+
+Com o carimbo AAA, os títulos foram vendidos para o planeta inteiro. Prefeituras pequenas na Austrália, bancos estatais na Alemanha, aposentados no Japão e até oito municípios acima do Círculo Polar Ártico, na Noruega — como a cidade portuária de Narvik —, colocaram milhões do orçamento de escolas e hospitais em pacotes americanos acreditando que tinham nas mãos o investimento mais seguro da Terra.
+
+Só havia um problema: Wall Street vendia pacotes tão rápido que acabaram os compradores de imóveis com renda comprovada. Como os bônus de fim de ano dependiam de manter a esteira girando, o crédito entre 2004 e 2006 abandonou a realidade.
+
+Explodiram as hipotecas subprime e, abaixo delas, uma categoria que parece piada: os empréstimos NINJA — sigla em inglês para "sem renda, sem emprego e sem patrimônio". Apelidados abertamente de "empréstimos mentirosos", eram aprovados sem holerite, sem imposto de renda e sem entrada. Na Califórnia, um colhedor de morangos ganhando 14 mil dólares por ano conseguiu financiamento para uma casa de 720 mil dólares. Na Flórida, garçons e motoristas compravam quatro ou cinco imóveis no próprio nome para revender meses depois.
+
+A armadilha estava nas chamadas taxas isca: nos dois primeiros anos, a parcela era artificialmente baixa; depois de 24 meses, os juros disparavam e a prestação dobrava ou triplicava. Ninguém se importava, porque os corretores juravam que as casas nunca caíam de preço — bastaria refinanciar antes do reajuste. Entre 2000 e 2006, as hipotecas subprime saltaram de 100 bilhões para mais de 600 bilhões de dólares por ano, e o preço dos imóveis nos Estados Unidos dobrou em menos de uma década.
+
+Ainda assim, o mercado inteiro de hipotecas subprime valia cerca de 1,3 trilhão de dólares. Quando a bolha da internet estourou em 2000, 5 trilhões evaporaram na bolsa e os bancos não quebraram. Então, por que 1,3 trilhão em casas ruins quase destruiu o sistema financeiro do planeta inteiro?
+
+Aqui entra o detalhe que 95% das pessoas nunca entenderam sobre 2008: os CDOs sintéticos.
+
+Quando faltaram casas de verdade para empacotar, Wall Street começou a criar contratos que não continham nenhuma hipoteca real — apenas apostas copiando o desempenho de hipotecas que já existiam. Imagine uma mesa de blackjack em Las Vegas: dois jogadores apostam 500 dólares na mão, mas 200 bilionários em volta da mesa apostam 10 milhões cada um sobre quem vai perder. Foi exatamente isso que aconteceu. Para cada dólar de casa real financiada, havia cinco, dez, até vinte dólares em apostas paralelas amarradas nos balanços dos maiores bancos do mundo. Quando uma única família perdia uma casa de 200 mil dólares, o prejuízo se multiplicava em cadeia por dezenas de instituições.
+
+E no centro dessa bomba invisível estava um homem que quase ninguém fora de Wall Street conhece: Joseph Cassano.
+
+Cassano chefiava uma divisão de cerca de 400 pessoas em um escritório discreto em Londres dentro da AIG, a maior seguradora do mundo. Ali, ele descobriu uma máquina aparente de dinheiro fácil: vender seguros contra calote — os Credit Default Swaps — para os CDOs dos grandes bancos. O Goldman Sachs ou o Deutsche Bank pagavam uma mensalidade, e a AIG garantia cobrir 100% do prejuízo se os títulos AAA quebrassem.
+
+Os modelos matemáticos da AIG juravam que havia 99,85% de chance de ela nunca precisar pagar um centavo. Por isso, Cassano quase não guardou reserva de caixa — e, como esses contratos não eram fiscalizados como seguros tradicionais, nenhum regulador viu o monstro crescer. Aquele escritório em Londres vendeu mais de 440 bilhões de dólares em garantias. Em agosto de 2007, Cassano declarou tranquilamente a analistas: "É difícil imaginar um cenário em que perderíamos um único dólar nessas transações."
+
+Do outro lado do Atlântico, na Califórnia, um médico que virou gestor de fundos chamado Michael Burry fazia o que ninguém em Wall Street se dava ao trabalho de fazer: lia as centenas de páginas dos contratos originais dentro dos pacotes. Burry viu as datas das taxas isca vencendo em massa a partir de 2007 e percebeu que o colapso tinha hora marcada. Em 2005, ele bateu na porta dos grandes bancos de Nova York pedindo para comprar seguros contra o calote das hipotecas americanas. Os banqueiros riram dele e criaram os contratos sob medida. Por dois anos, enquanto as casas ainda subiam, Burry pagou milhões todo mês e enfrentou revolta e ameaças de processo dos próprios clientes. Ao lado de poucos outros dissidentes — como Steve Eisman, que viajou à Flórida e encontrou condomínios fantasmas onde a única moradora de uma casa financiada era uma cachorra —, ele sabia que o chão de Wall Street era oco.
+
+No início de 2007, o relógio bateu meia-noite.
+
+As parcelas reajustaram, os calotes dispararam e, pela primeira vez em décadas, o preço das casas começou a cair. Em fevereiro de 2007, o HSBC anunciou mais de 10 bilhões de dólares em perdas. Em junho, dois fundos do tradicional Bear Stearns evaporaram. Ainda assim, em julho de 2007, o CEO do Citigroup, Chuck Prince, soltou a frase mais famosa da arrogância daquela era: "Enquanto a música estiver tocando, você precisa levantar e dançar. Nós ainda estamos dançando."
+
+Oito meses depois, a música parou de uma vez.
+
+Em março de 2008, o Bear Stearns — um banco de 85 anos — sofreu uma corrida bancária invisível. Outros bancos simplesmente pararam de emprestar dinheiro para ele atravessar a noite. Em 72 horas, 18 bilhões de dólares em caixa viraram fumaça. Para evitar o efeito dominó, o Federal Reserve interveio no fim de semana e empurrou o banco para o JPMorgan Chase de Jamie Dimon por apenas 2 dólares por ação — depois ajustados para 10 —, quando um ano antes valia 170 dólares, com o banco central garantindo 29 bilhões contra perdas.
+
+Esse resgate criou a ilusão fatal do resto do ano. Os chefões dos outros bancos concluíram que eram grandes demais para quebrar: se a água batesse no pescoço, Washington os salvaria.
+
+Ninguém acreditava mais nisso do que Richard Fuld, o combativo CEO do Lehman Brothers, um banco de 158 anos que sobrevivera à Guerra Civil Americana e à Crise de 1929. O Lehman operava com uma alavancagem suicida: para cada 1 dólar próprio, devia mais de 30 dólares. Bastava seus ativos caírem 4% para o banco quebrar. Mesmo assim, durante meses, Fuld recusou propostas de capital achando que o preço era ofensivo.
+
+Mas uma semana antes do destino do Lehman, aconteceu o terremoto silencioso que quase todo mundo apagou da memória.
+
+Em 7 de setembro de 2008, o governo americano precisou estatizar às pressas duas gigantes chamadas Fannie Mae e Freddie Mac. Juntas, elas garantiam metade de todas as hipotecas residenciais dos Estados Unidos — mais de 5 trilhões de dólares. O Tesouro teve de comprometer quase 200 bilhões de dólares para segurar o teto. A revolta política em Washington explodiu. Henry Paulson, massacrado na imprensa como "Senhor Resgate", jurou nos bastidores que o próximo banco não teria um centavo de dinheiro público.
+
+Cinco dias depois, na sexta-feira 12 de setembro, as ações do Lehman Brothers despencaram mais de 40%. Naquela noite, Henry Paulson e o presidente do Fed de Nova York, Timothy Geithner, trancaram os presidentes de todos os maiores bancos de Wall Street no prédio do Federal Reserve em Manhattan. Durante 48 horas, sob café frio e tensão extrema, tentaram arranjar um comprador privado. O Bank of America olhou o rombo do Lehman, recuou e aproveitou o domingo à noite para comprar outra gigante à beira da morte, a Merrill Lynch, por 50 bilhões de dólares.
+
+Para o Lehman, sobrou apenas o banco britânico Barclays. O acordo chegou a ficar pronto no domingo de manhã — até o regulador financeiro do Reino Unido vetar a operação, recusando-se a dispensar o voto dos acionistas. Sem saída, o governo deu a ordem na noite de domingo. À 1h45 da madrugada de segunda-feira, 15 de setembro de 2008, o Lehman Brothers declarou a maior falência da história: 639 bilhões de dólares em ativos.
+
+Parte de Washington achou por algumas horas que havia dado uma lição moral em Wall Street. Na verdade, tinham puxado o pino de uma granada dentro de um elevador lotado.
+
+O Lehman era contraparte de milhões de contratos no mundo inteiro. Quando suas portas fecharam, ninguém mais sabia quem tinha perdido dinheiro ali nem qual banco morreria no dia seguinte. Na terça-feira, 16 de setembro, veio a fagulha que quase derrubou a economia global: o Reserve Primary Fund — um dos fundos mais conservadores da América, usado por empresas como conta-corrente — anunciou que, por ter 785 milhões em títulos do Lehman, cada cota caiu de 1 dólar para 97 centavos.
+
+No jargão financeiro, o fundo "quebrou o dólar". Se nem o lugar mais seguro do mercado devolvia 1 dólar por 1 dólar depositado, o pânico virou absoluto. Quarenta e oito horas depois, na quinta-feira 18 de setembro, aconteceu o saque de 550 bilhões em duas horas. O crédito de curto prazo congelou no planeta inteiro.
+
+Na mesma semana, a bomba de Londres explodiu. Os bancos correram para cobrar os seguros da AIG. Sem caixa, a seguradora levaria consigo o Goldman Sachs, o Morgan Stanley, o Deutsche Bank e boa parte do sistema bancário mundial. Engolindo o discurso de dois dias antes, o Federal Reserve resgatou a AIG com 85 bilhões de dólares — uma conta que chegaria a 182 bilhões em dinheiro público.
+
+Em poucos dias, gigantes como o Washington Mutual — a maior falência de um banco comercial na história americana — e o Wachovia desapareceram. Paulson e Bernanke correram ao Congresso com uma proposta de três páginas pedindo 700 bilhões de dólares para comprar ativos podres: o pacote TARP. Em 29 de setembro, deputados de esquerda e de direita rejeitaram o projeto sob fúria popular. Em minutos, o índice Dow Jones despencou 777 pontos — a maior queda diária em pontos até então —, evaporando 1,2 trilhão de dólares em uma tarde. Quatro dias depois, após cenas dramáticas como Paulson ajoelhado nos bastidores, o Congresso cedeu e aprovou o resgate.
+
+Mas o incêndio já havia cruzado os oceanos.
+
+Na Islândia, um país de apenas 320 mil habitantes, os três maiores bancos privados tinham acumulado dívidas dez vezes maiores que o PIB nacional. Em outubro de 2008, todos quebraram na mesma semana, a bolsa despencou mais de 90% e a moeda entrou em colapso. O Reino Unido estatizou gigantes como o Royal Bank of Scotland. A Irlanda afundou, e logo o choque empurrou Grécia, Espanha, Portugal e Itália para a crise da dívida europeia, com desemprego acima de 25% e o euro por um fio.
+
+No Brasil, o presidente Luiz Inácio Lula da Silva chamou a crise em outubro de 2008 de "marolinha". Mas o dólar disparou mais de 40% em poucos meses, o crédito externo secou e gigantes como Sadia e Aracruz perderam bilhões em apostas com derivativos cambiais, perdendo sua independência. Para evitar o travamento, o governo reduziu impostos e abriu forte o crédito de bancos públicos, segurando o emprego no curto prazo, mas abrindo uma conta fiscal que pesaria anos depois.
+
+Nos Estados Unidos, o custo humano foi brutal. Cerca de 8,7 milhões de pessoas perderam o emprego. Mais de 10 milhões de famílias perderam a casa em execuções hipotecárias, transformando bairros inteiros da Flórida, Nevada e Arizona em cidades-fantasma com piscinas verdes e placas de venda apodrecendo no gramado. Ao todo, 19 trilhões de dólares em riqueza das famílias americanas evaporaram.
+
+E aqui estão os dois segredos mais revoltantes de 2008 — os que mais desapareceram da memória pública.
+
+O primeiro é a dimensão real do socorro. Todo mundo lembra dos 700 bilhões de dólares do TARP, que depois os bancos devolveram com juros ao Tesouro. Mas em julho de 2011, uma auditoria independente do próprio órgão fiscalizador do Congresso americano, o GAO, revelou o que o Federal Reserve fez nas sombras, sem votação parlamentar. Entre 2007 e 2010, somando todos os empréstimos emergenciais de curto prazo renovados a juros quase zero, o banco central americano liberou um volume acumulado de 16,1 trilhões de dólares para bancos americanos e europeus — incluindo Citigroup, Morgan Stanley, Bank of America, Barclays, Deutsche Bank e UBS. Mesmo sendo empréstimos de curto prazo posteriormente quitados, o contraste escancarou a regra do jogo: milhões de famílias perderam a casa sem conseguir renegociar uma parcela, enquanto Wall Street recebeu oxigênio quase infinito a custo próximo de zero.
+
+O segundo segredo cabe em um único número: um.
+
+Na crise de poupança e empréstimo dos anos 1980, mais de mil banqueiros foram presos nos Estados Unidos. Na fraude da Enron em 2001, os chefões pegaram décadas de cadeia. Em 2008, no maior desastre financeiro desde 1929 — repleto de documentos forjados e produtos que os próprios banqueiros chamavam de "lixo" em e-mails internos —, quantos CEOs dos grandes bancos de Wall Street foram presos?
+
+Zero.
+
+Em toda a Wall Street, apenas um executivo de um grande banco condenado à prisão nos Estados Unidos por crimes diretamente ligados ao colapso das hipotecas cumpriu pena: Kareem Serageldin, um diretor de nível intermediário do Credit Suisse, sentenciado a 30 meses por inflar preços de títulos. Enquanto isso, Richard Fuld levou quase 480 milhões de dólares em salários e bônus antes de afundar o Lehman — e, embora tenha levado um soco no rosto de um desconhecido na academia do próprio prédio dias após a falência, nunca enfrentou condenação criminal. Angelo Mozilo, fundador da Countrywide, pagou multa civil de 67,5 milhões sem admitir culpa. E a divisão de Londres da AIG ainda distribuiu 165 milhões em bônus depois de ser salva com dinheiro público. Os bancos pagaram mais de 100 bilhões em multas ao longo da década seguinte — mas a conta saiu do bolso dos acionistas, nunca da liberdade de quem apertou os botões.
+
+E se você acha que 2008 terminou em 2009, olhe em volta. O mundo atual nasceu diretamente daquela semana.
+
+Exatamente 46 dias após a falência do Lehman Brothers, em 31 de outubro de 2008, alguém sob o pseudônimo Satoshi Nakamoto publicou um documento de nove páginas propondo um dinheiro digital sem bancos e sem governos: o Bitcoin. No primeiro bloco da rede, em janeiro de 2009, gravou para sempre no código a manchete do jornal The Times: "Chanceler à beira de um segundo resgate para os bancos." Na política, a raiva contra resgates aos poderosos alimentou o Occupy Wall Street, o Tea Party e a onda global de desconfiança institucional que ainda molda eleições no planeta inteiro.
+
+Em 2010, o presidente Barack Obama assinou a Lei Dodd-Frank, obrigando os bancos a guardar mais reservas e encerrando os empréstimos NINJA. Mas o problema central não desapareceu — ele só mudou de rosto. As fusões da crise tornaram os sobreviventes ainda maiores: hoje, os cinco maiores bancos americanos concentram mais ativos do que em 2008. Uma década de juros próximos de zero e impressão de dinheiro disparou a dívida pública global e encareceu imóveis para toda uma geração. E o apetite por risco migrou para fora dos bancos tradicionais, para trilhões de dólares espalhados em fundos de crédito privado — o chamado shadow banking — com muito menos transparência aos olhos do público.
+
+Volte por um instante àquela quinta-feira, 18 de setembro de 2008, às 11 horas da manhã.
+
+Os 120 minutos em que 550 bilhões evaporaram das telas nos ensinaram a lição que o mercado financeiro sempre tenta esquecer. O dinheiro moderno não é ouro trancado em um cofre — é uma promessa coletiva. O sistema não quebra quando faltam fábricas, trabalhadores ou casas no planeta. Ele quebra no segundo exato em que todo mundo olha para o lado e deixa de acreditar que o outro vai pagar.
+
+Em 2008, Wall Street se convenceu de que tinha domesticado o risco. Mas o risco nunca morre. Ele só muda de endereço — esperando a próxima vez em que a música parar de tocar.

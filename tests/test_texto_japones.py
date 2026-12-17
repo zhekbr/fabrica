@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from fabrica import cenas, conferir_voz, genaipro, motion_ia, narracao, roteirista
+from fabrica import cenas, conferir_voz, genaipro, narracao, roteirista
 from fabrica import texto as tx
 
 ROTEIRO = (
@@ -218,12 +218,6 @@ def test_idioma_da_voz_vem_do_perfil(voz, esperado):
                                           ("Dr. Silva e", False)])
 def test_fecha_frase(texto, fecha):
     assert tx.fecha_frase(texto) is fecha
-
-
-def test_clipe_para_no_fim_da_frase_japonesa():
-    cena = {"n": 1, "texto": "新しい技術です。", "bloco": 1, "ini": 0.0, "fim": 2.0}
-    seguinte = {"n": 2, "texto": "次の話です。", "bloco": 1, "ini": 2.0, "fim": 4.0}
-    assert motion_ia.frase_da_cena(SimpleNamespace(config={}, perfil={}), cena, {1: cena, 2: seguinte}) == [cena]
 
 
 def test_cena_fecha_no_fim_da_frase_japonesa():

@@ -10,7 +10,7 @@ ESTILOS_NOVOS = ("neon", "riso", "blueprint", "cinema")
 
 
 def test_duzentos_e_quarenta_modelos():
-    assert len(a.CATALOGO) == 30 and len(a.TEMAS) == 9  # 8 temas do motor de antes + o impacto
+    assert len(a.CATALOGO) == 31 and len(a.TEMAS) == 11  # 30 layouts + tabuleiro; 8 temas + impacto + vox + contexto
     assert len(a.CATALOGO) * len(a.TEMAS) >= 200
     assert set(a.CATALOGO) == set(a.EXEMPLOS)
     assert set(NOVOS) <= set(a.CATALOGO)
@@ -89,3 +89,33 @@ def test_o_motor_continua_funcao_pura_do_tempo():
     css = (a.RECURSOS / "motor.css").read_text(encoding="utf-8")
     for proibido in ("@keyframes", "animation:", "transition:"):
         assert proibido not in css, proibido
+
+
+# ------------------------------------------------------------- tabuleiro do mundo (2026-11-20)
+
+def test_tabuleiro_sabe_onde_cada_lugar_fica():
+    """A peça cai no ponto do mapa, então todo lugar que o modelo pode citar tem de existir no mundo.json."""
+    for nome in ("Persia", "Rome", "China", "Amsterdam", "Spain", "Britain", "the Baltic", "Brazil",
+                 "Mongols", "Pérsia", "AMSTERDAM", "Atlantic"):
+        assert a.onde_fica(nome) is not None, nome
+    x, y = a.onde_fica("Brazil")
+    assert 500 < x < 800 and 500 < y < 700, (x, y)        # América do Sul, abaixo da linha do Equador
+    assert a.onde_fica("Nárnia") is None
+
+
+def test_tabuleiro_recusa_lugar_que_a_fabrica_nao_acha():
+    """Melhor a cena cair para outro tipo do que a peça cair no país errado."""
+    erros = a.conferir("tabuleiro", {"itens": [{"lugar": "Nárnia", "texto": "Nárnia"}]}, "Nárnia")
+    assert any("não sabe onde fica" in e for e in erros)
+    assert not [e for e in a.conferir("tabuleiro", {"itens": [{"lugar": "China", "texto": "China", "peca": "coroa"}]},
+                                      "China") if "não sabe" in e or "peca" in e]
+    assert any("'peca'" in e for e in a.conferir("tabuleiro", {"itens": [{"lugar": "China", "texto": "China",
+                                                                          "peca": "dado"}]}, "China"))
+
+
+def test_tabuleiro_desenha_sempre_pelo_motor_do_impacto():
+    """Como a pintura, o mapa e o vídeo real: num canal de outro estilo a cena do tabuleiro sai pelo motor do
+    impacto, senão o motor.js não tem a receita e a cena sai vazia."""
+    pagina = a.montar_html("tabuleiro", a.EXEMPLOS["tabuleiro"], 6.0, a.TEMAS["apple"], "Canal")
+    assert "R.tabuleiro" in pagina and "window.MUNDO" in pagina
+    assert "window.MUNDO" not in a.montar_html("frase", a.EXEMPLOS["frase"], 6.0, a.TEMAS["apple"], "Canal")

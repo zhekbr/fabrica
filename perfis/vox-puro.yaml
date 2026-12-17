@@ -1,0 +1,47 @@
+# Vídeo 100% em animação estilo Vox de colagem de papel (motor_vox.js + motor_vox.css, grátis, via HyperFrames):
+# todas as cenas viram colagens animadas sem depender de fotos de banco nem imagens de IA.
+# Para a versão com storytelling visual, figuras públicas e ambientação real/IA, use perfis/vox.yaml.
+base: base-documentario.yaml
+
+nome: Vox Puro (100% colagem animada, sem fotos)
+
+voz:
+  velocidade: 1.25
+
+ritmo:
+  caracteres_por_minuto: 1080
+
+cenas:
+  segundos_minimo: 3
+  segundos_maximo: 5
+
+musica: musicas/vox
+
+trilha:
+  kit_efeitos: vox
+  volume_efeitos_db: -2
+
+animation_ai:
+  ativo: true
+  tudo: true                    # todas as cenas do vídeo viram animação Vox antes da busca de fotos
+  tema: vox
+  fundo: cor
+  exigir_imagem: false
+  fotos_nos_itens: false
+  duracao_alvo: 3.5
+  duracao_maxima: 5.0
+
+motion_ia:
+  ativo: false
+
+animacoes:
+  ativo: false
+
+efeitos_foto:
+  ativo: false
+
+diretrizes: >-
+  Este é um vídeo explicativo 100% em animação de colagem de papel no estilo Vox, sem fotos nem filmagens.
+  Escreva o roteiro como quem explica com colagens, manchetes e infográficos: uma ideia clara por frase,
+  cada número com o que ele mede, comparações com os dois lados ditos, listas objetivas, datas e relações
+  de causa e consequência em sequência.

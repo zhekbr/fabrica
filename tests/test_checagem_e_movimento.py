@@ -1,6 +1,4 @@
-"""Checagem técnica do vídeo pronto (imagem parada, tela preta, falta de som) e regras de movimento dos clipes de motion.
-
-Ideias do video-use (autoavaliação do vídeo montado) e do motionmaxxing (quadro morto, cara de slide, movimento medido)."""
+"""Checagem técnica do vídeo pronto (imagem parada, tela preta, falta de som)."""
 import json
 import os
 import pathlib
@@ -9,7 +7,7 @@ import subprocess
 
 import pytest
 
-from fabrica import checagem_video, motion_ia, movimento
+from fabrica import checagem_video
 
 FFMPEG = shutil.which("ffmpeg") and shutil.which("ffprobe")
 
@@ -124,79 +122,3 @@ def test_desligada_pelo_config(tmp_path):
 
 def test_resumo_sem_defeitos():
     assert "nenhuma" in checagem_video.resumo({"trechos": []})
-
-
-# --- regras de movimento -------------------------------------------------------------------------------------------
-
-# o exemplo que o próprio INSTRUCOES_HTML dá ao modelo: tem de passar em todas as regras
-_EXEMPLO = {
-    "css": "#m-f { position: absolute; left: 190px; top: 230px; width: 700px; height: 470px; }\n"
-           "#m-d { position: absolute; left: 1030px; top: 270px; width: 700px; height: 390px; }\n"
-           ".m-linha-1 { stroke: var(--laranja); stroke-width: 4; }",
-    "html": '<div id="m-f" class="m-card m-foto"></div><div id="m-d" class="m-card"><div class="m-num">50</div>'
-            '<div class="m-rot">quilômetros por <span class="m-destaque">hora</span></div></div>',
-    "js": 'tl.fromTo("#m-f", {y: 40, scale: 0.92, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.7)"}, 0.1);\n'
-          'tl.to(".m-linha-1", {strokeDashoffset: 0, duration: 0.6, ease: "power3.out"}, 0.6);\n'
-          'tl.fromTo("#m-d", {y: 40, scale: 0.92, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.7)"}, 0.8);\n'
-          'tl.fromTo("#m-d .m-num, #m-d .m-rot", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)", stagger: 0.15}, 1.0);\n'
-          'tl.fromTo(".m-barra-1", {scaleY: 0}, {scaleY: 1, duration: 0.7, ease: "back.out(1.7)"}, 0.9);',
-}
-
-
-def _com(**mudanca):
-    return {**_EXEMPLO, **mudanca}
-
-
-def test_o_exemplo_do_proprio_pedido_passa():
-    assert movimento.problemas(_EXEMPLO) == []
-    assert motion_ia.problemas_do_codigo(_EXEMPLO) == []
-
-
-def test_as_regras_estao_nos_dois_pedidos_ao_modelo():
-    assert movimento.REGRAS in motion_ia.INSTRUCOES_HTML
-    assert movimento.REGRAS in motion_ia.INSTRUCOES_LIVRE
-    assert "Cara de slide" in motion_ia.CRITERIOS["acabamento"]
-
-
-def test_contador_de_slide_reprova():
-    assert any("contador" in e for e in movimento.problemas(_com(html=_EXEMPLO["html"] + '<div id="m-c">02 / 05</div>')))
-    # fração de verdade, do dado da fala, não é contador
-    assert not any("contador" in e for e in movimento.problemas(_com(html='<div class="m-num">1/3</div>')))
-
-
-def test_barra_de_progresso_reprova():
-    assert any("progresso" in e for e in movimento.problemas(_com(html=_EXEMPLO["html"] + '<div class="m-progresso"></div>')))
-
-
-def test_rotulo_em_caixa_alta_espacada_reprova_mas_caixa_alta_simples_passa():
-    ruim = _com(css=_EXEMPLO["css"] + "\n#m-k { text-transform: uppercase; letter-spacing: 0.22em; font-size: 36px; }")
-    assert any("caixa-alta" in e for e in movimento.problemas(ruim))
-    pouco = _com(css=_EXEMPLO["css"] + "\n#m-k { text-transform: uppercase; letter-spacing: 0.02em; }")
-    assert not any("caixa-alta" in e for e in movimento.problemas(pouco))
-
-
-def test_texto_digitado_letra_por_letra_reprova():
-    js = _EXEMPLO["js"] + '\nconst letras = "Tsavo".split(""); letras.forEach((l, i) => tl.set("#m-t", {}, i * 0.05));'
-    assert any("digitado" in e for e in movimento.problemas(_com(js=js)))
-
-
-def test_entradas_so_de_opacidade_reprovam_mas_uma_passa():
-    so_fade = ('tl.fromTo("#m-a", {opacity: 0}, {opacity: 1, duration: 0.5}, 0.1);\n'
-               'tl.fromTo("#m-b", {opacity: 0}, {opacity: 1, duration: 0.5}, 0.4);\n'
-               'tl.fromTo("#m-c", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)"}, 0.7);')
-    assert any("só de opacidade" in e for e in movimento.problemas(_com(js=so_fade)))
-    um_brilho = _EXEMPLO["js"] + '\ntl.fromTo("#m-brilho", {opacity: 0}, {opacity: 0.6, duration: 0.4}, 1.5);'
-    assert not any("só de opacidade" in e for e in movimento.problemas(_com(js=um_brilho)))
-
-
-def test_crescer_de_um_ponto_reprova_mas_barra_e_icones_em_sequencia_passam():
-    ponto = _EXEMPLO["js"] + '\ntl.fromTo("#m-caixa", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)"}, 0.25);'
-    assert any("de um ponto" in e for e in movimento.problemas(_com(js=ponto)))
-    icones = _EXEMPLO["js"] + ('\ntl.fromTo(".m-ic", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.35, '
-                               'ease: "back.out(2)", stagger: {each: 0.035, from: "start"}}, 1.74);')
-    assert movimento.problemas(_com(js=icones)) == []  # ícones de contagem surgindo em sequência são infográfico
-
-
-def test_demonstracao_livre_tambem_confere_o_movimento():
-    ponto = _com(js='tl.fromTo("#m-caixa", {scale: 0}, {scale: 1, duration: 0.45, ease: "power2.out"}, 0.25);')
-    assert any("de um ponto" in e for e in motion_ia.problemas_do_codigo_livre(ponto))

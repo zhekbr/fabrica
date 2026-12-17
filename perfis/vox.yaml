@@ -1,0 +1,98 @@
+# Vox Storytelling (híbrido cinematográfico retrô): mistura ambientação real (figuras públicas, fotos e vídeos
+# de acervo histórico e cenas narrativas de IA em estilo filme editorial retrô) com 40% de colagens animadas do
+# motor_vox (Polaroids com a foto real da cena, recortes de figurinha, fita vermelha, monitor CRT e câmera 3D).
+# Tudo passa pelo tratamento de cor, grão e vinheta `vox_retro` para parecer um único filme documental.
+# Para vídeo 100% colagem sem fotos nem imagens de IA, use perfis/vox-puro.yaml.
+base: base-documentario.yaml
+
+nome: Vox Storytelling (história, figuras públicas e colagens)
+
+voz:
+  velocidade: 1.25              # ritmo dinâmico estilo Vox / mini-documentário (1.25x na narração)
+
+ritmo:
+  caracteres_por_minuto: 1080   # estimado para velocidade 1.25x
+
+cenas:
+  segundos_minimo: 2
+  segundos_maximo: 5            # cortes dinâmicos entre 2s e 5s (micro-cortes em enumerações via citacoes)
+
+render:
+  movimento_dinamico: true      # câmera viva com ease-out editorial, pan diagonal e vídeos sem slow-motion artificial
+  zoom_maximo: 1.20
+
+garimpo:
+  ligado: true                  # trechos curtos reais de quem é o assunto do roteiro (YouTube sem áudio original + crédito em CREDITS.txt)
+  so_creative_commons: false    # busca cenas reais de notícias, audiências, empresas, fábricas e eventos de qualquer assunto
+  segundos: 8
+  alvo: 0.30
+  teto: 0.45
+
+visual: vox_retro               # filme quente, leve dessaturação editorial, grão e vinheta em todas as cenas
+
+musica: musicas/vox             # trilhas reais gratuitas estilo groove/editorial retrô (Mixkit Free License)
+
+trilha:
+  kit_efeitos: vox              # foley real gratuito em efeitos/vox/ (papel, câmera, madeira, máquina de escrever, whoosh)
+  volume_efeitos_db: -2
+
+imagens:
+  # Ambientação cinematográfica retrô que conversa diretamente com o motor_vox (oficinas de época, celas,
+  # personagens agindo, planos de estúdio vistos de cima, luz quente de janela, zero cara de CGI plástico)
+  estilo: >-
+    Cinematic retro documentary still photograph, warm tungsten window lighting with soft directional shadows,
+    authentic period costumes and tactile vintage props, rich film grain, shallow depth of field, moody editorial
+    storytelling frame from a historical mini-documentary, realistic human faces and hands in action.
+  evitar: >-
+    3D render, CGI, plastic skin, neon cyberpunk, stock-photo smile, modern watermark, garbled text,
+    extra fingers, deformed limbs, cartoon, anime
+
+animation_ai:
+  ativo: true
+  tema: contexto                # sistema único por contexto: alterna Vox, Impacto, Cinema, Blueprint, Neon, Mistério, Editorial, Apple, Noite e Riso conforme cada trecho do roteiro
+  fundo: foto                   # traz a foto real / retrato da figura pública / cena de IA para dentro da colagem
+  fotos_nos_itens: true         # listas, passos e cartões mostram recortes fotográficos de cada item
+  recorte: true                 # recorta o assunto como figurinha com borda branca (recorte.py) quando limpo
+  maximo_do_video: 0.40         # ~40% do vídeo em colagens animadas alternando com cenas de ambientação
+  maximo_no_lugar_do_motion: 0.45
+  intervalo_minimo: 6           # ritmo ágil alternando cenas narrativas reais/IA e colagens Vox
+  intervalo_no_lugar_do_motion: 6
+  limiar: 55                    # datas, figuras públicas, passos, listas, fatos, citações e viradas viram colagem
+  duracao_alvo: 3.5             # ritmo ágil estilo EarnEdits / Vox (sem planos arrastados)
+  duracao_maxima: 5.0
+  inicio_sem_animacao: 0        # o gancho inicial já pode abrir com colagem/tipografia cinética Vox
+  exigir_imagem: false          # permite cenas cinéticas puras (CRT, escada diagonal) em frases de virada
+
+midia_real:
+  fontes_video: [youtube, archive_org, wikimedia, pexels, pixabay, coverr]
+  orientacao: >-
+    REGRAS OBRIGATÓRIAS DO VOX STORYTELLING (PARA QUALQUER ASSUNTO DO ROTEIRO):
+    1) Cenas reais de quem é o assunto: toda citação a pessoa real, figura pública, empresa, banco, marca,
+       produto/aplicativo, órgão, fábrica ou acontecimento real do roteiro DEVE mostrar a referência REAL
+       (vídeo real de audiência/discurso/notícia/fábrica/tela do produto ou foto histórica oficial com o nome
+       completo em exato e na query), nunca substituir por executivo, escritório ou aparelho genérico de stock.
+    2) Vídeos e imagens dinâmicas: priorizar VÍDEOS REAIS em movimento (video_real) em mais da metade das
+       cenas contemporâneas e usar citacoes sempre que a narração listar 2 ou mais elementos seguidos para
+       cortar cena a cada conceito falado.
+    3) Figuras públicas e personagens históricos: usar o nome completo oficial com contexto concreto
+       (ex.: cargo, evento, empresa ou ano) para garantir retrato ou filmagem real.
+
+animacoes:
+  ativo: true
+  estilo:
+    tema: colagem               # sobreposições pontuais em estilo colagem sobre cenas reais
+
+efeitos_foto:
+  ativo: true
+  intervalo: 20                 # contorno amarelo desenhado à mão em fotos com pessoas / figuras públicas
+
+motion_ia:
+  ativo: false
+
+diretrizes: >-
+  Este é um vídeo de storytelling visual no estilo Vox / mini-documentário retrô. Alterne constantemente entre
+  cenas de ambientação narrativa com personagens, figuras públicas e lugares concretos (ex.: oficina de época,
+  prisão, pessoas agindo, close em objetos nas mãos) e batidas de explicação visual (datas marcantes, retratos
+  de figuras históricas, passos de como algo foi criado, números de impacto, citações e viradas de frase).
+  Quando citar uma figura pública ou personagem histórico, dê o nome completo para a fábrica buscar o retrato
+  real de arquivo (Wikimedia/NYPL/Smithsonian) e ancorá-lo nas colagens Polaroid.

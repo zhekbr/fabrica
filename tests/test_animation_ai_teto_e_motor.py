@@ -9,7 +9,7 @@ import re
 
 from fabrica import animation_ai
 
-RECURSOS = pathlib.Path(animation_ai.__file__).parent / "recursos" / "animation_ai"
+RECURSOS = animation_ai.RECURSOS
 
 
 class _Projeto:

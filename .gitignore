@@ -39,6 +39,9 @@ motores_voz/vozes/
 # estudio-real: produto separado (canais com rosto), repositorio a parte
 estudio-real/
 
+# referencias externas e amostras locais (nao fazem parte do codigo da fabrica)
+_referencias/
+
 # quanto já foi usado das janelas de limite da assinatura do ChatGPT (fabrica/chatgpt_assinatura.py): é deste
 # computador, não do projeto
 chatgpt_limites.json
@@ -61,3 +64,8 @@ tiplabs-log.txt
 api.diff
 
 teste_vozes/
+
+# amostras de video locais e memoria de sessao
+/*.mp4
+.claude-mem.json
+.pytest_cache/

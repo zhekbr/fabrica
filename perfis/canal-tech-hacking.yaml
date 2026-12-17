@@ -1,0 +1,60 @@
+# Canal de tecnologia, IA e histórias de hacking. Herda de documentario.yaml (que já liga o garimpo no YouTube).
+#
+# Por que este perfil existe: num roteiro de tecnologia quase toda frase tem estrutura (número, data, lista,
+# comparação), que é justo o que as cenas animadas mostram melhor que uma foto de banco. E o acervo real cobre
+# este nicho mal: "hacker" nos bancos de imagem é o encapuzado, o cadeado e a tela verde de código. Então aqui
+# a animação pesa mais e a imagem de IA evita texto na tela, que é onde ela erra.
+
+base: documentario.yaml
+
+nome: Tech & Hacking
+
+voz:
+  provedor: local                          # vozes open source rodando na própria fábrica, sem custo
+  voz_local: "omnivoice:community_pt_br_lucas"   # pt-BR, voz gravada da comunidade (CC-BY-4.0)
+  velocidade: 1.0
+
+# Mais material real de vídeo do que o padrão: palestra e conferência de tecnologia em Creative Commons existem
+# de verdade no YouTube, e é o que este nicho tem de melhor em acervo
+garimpo:
+  ligado: true
+  alvo: 0.25
+  teto: 0.30
+
+animation_ai:
+  ativo: true
+  tema: neon                 # HUD ciano e magenta, grade em perspectiva e linhas de varredura
+  maximo_do_video: 0.25      # config.yaml usa 0.06; neste nicho a animação é o conteúdo, não um complemento
+  intervalo_minimo: 12       # era 30
+  intervalo_no_lugar_do_motion: 12
+  maximo_no_lugar_do_motion: 0.20
+  inicio_sem_animacao: 8     # ATENÇÃO: a regra da fábrica é 40 s. Num vídeo de 1 minuto, 40 s são dois terços
+                             # da duração e nenhuma animação caberia. Só este perfil muda isso; o config.yaml
+                             # global continua em 40. Num vídeo longo deste canal, volte para 40.
+
+animacoes:
+  estilo:
+    tema: hacker             # camada por cima das cenas: verde fosforescente, monoespaçada, linhas de varredura
+
+imagens:
+  estilo: >-
+    Realistic documentary photograph, natural light, real-world location, one clear focal subject, sharp focus,
+    sober modern technology environment (office, data center, bank back office, airport, city street at night),
+    looks like a photo from a news report. Screens and monitors appear dark, out of focus or seen from an angle,
+    never showing readable content.
+  evitar: >-
+    readable text of any kind, user interface text, code on screen, logos, brand names, green matrix code rain,
+    hooded faceless hacker cliche, cartoon style, 3d render look, watermarks, blurry, deformed limbs, extra limbs,
+    extra fingers, misspelled or garbled text
+
+diretrizes: >-
+  Canal de histórias reais de tecnologia, segurança e inteligência artificial. O tom é de reportagem: fatos,
+  datas, valores e consequências, sem dramatizar e sem ensinar nada que sirva para atacar alguém. Nunca mostre
+  passo a passo de invasão, comando, ferramenta de ataque ou tela de código real: a história é sobre as pessoas,
+  as decisões e o que deu errado, não sobre o método.
+
+publicacao:
+  rodape: |
+    Canal educativo sobre tecnologia, segurança da informação e inteligência artificial. Os vídeos reconstroem
+    casos públicos a partir de reportagens, documentos judiciais e relatórios oficiais, com finalidade informativa
+    e de prevenção. Nenhum conteúdo aqui ensina ou incentiva a prática de invasão ou fraude.
